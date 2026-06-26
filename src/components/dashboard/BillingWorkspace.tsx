@@ -2,7 +2,8 @@
 
 import React, { useState } from 'react';
 import { useCredits } from './CreditsProvider';
-import { createRazorpayOrderAction, verifyRazorpayPaymentAction, CREDIT_PACKS } from '@/app/actions/paymentActions';
+import { createRazorpayOrderAction, verifyRazorpayPaymentAction } from '@/app/actions/paymentActions';
+import { CREDIT_PACKS } from '@/lib/paymentConfig';
 import { toast } from 'sonner';
 import { Sparkles, Coins, Zap, ShieldCheck, Loader2 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';

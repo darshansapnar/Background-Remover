@@ -6,24 +6,7 @@ import Razorpay from 'razorpay';
 import crypto from 'crypto';
 import { revalidatePath } from 'next/cache';
 
-// Credit packages configuration
-export const CREDIT_PACKS: Record<string, { credits: number; priceINR: number; name: string }> = {
-  pack_10: {
-    name: 'Starter Pack',
-    credits: 10,
-    priceINR: 99,
-  },
-  pack_50: {
-    name: 'Pro Pack',
-    credits: 50,
-    priceINR: 299,
-  },
-  pack_150: {
-    name: 'Enterprise Pack',
-    credits: 150,
-    priceINR: 799,
-  },
-};
+import { CREDIT_PACKS } from '@/lib/paymentConfig';
 
 /**
  * Server Action: Creates a Razorpay order for a selected credit pack.
