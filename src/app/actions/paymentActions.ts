@@ -138,11 +138,14 @@ export async function verifyRazorpayPaymentAction(details: {
     // 3. Update Credits in Database
     const { error: updateError } = await supabaseAdmin
       .from('credits')
-      .upsert({
-        user_id: userId,
-        balance: newBalance,
-        updated_at: new Date().toISOString(),
-      });
+      .upsert(
+        {
+          user_id: userId,
+          balance: newBalance,
+          updated_at: new Date().toISOString(),
+        },
+        { onConflict: 'user_id' }
+      );
 
     if (updateError) {
       console.error('Failed to update credits in DB:', updateError);

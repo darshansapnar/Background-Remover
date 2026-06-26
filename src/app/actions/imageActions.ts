@@ -45,10 +45,13 @@ export async function getUserCreditsAction(): Promise<ActionResponse<{ balance: 
             });
 
             // 2. Insert credits (5 free credits)
-            await supabaseAdmin.from('credits').upsert({
-              user_id: userId,
-              balance: 5,
-            });
+            await supabaseAdmin.from('credits').upsert(
+              {
+                user_id: userId,
+                balance: 5,
+              },
+              { onConflict: 'user_id' }
+            );
 
             // 3. Log transaction
             await supabaseAdmin.from('credit_transactions').insert({
